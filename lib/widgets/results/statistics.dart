@@ -15,7 +15,7 @@ class _Statistics extends ConsumerState<Statistics> {
   @override
   Widget build(BuildContext context) {
     final String rank;
-    final double gpa = ref.read(subjectsProvider.notifier).calculateGpa();
+    final double gpa = ref.read(subjectsProvider.notifier).calculatedGpa;
     final int hours = ref.read(subjectsProvider.notifier).sumHours();
     if (3.65 <= gpa && gpa <= 4) {
       rank = 'Excellent';
@@ -38,7 +38,7 @@ class _Statistics extends ConsumerState<Statistics> {
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
-            const Chart(),
+             Chart(),
             const SizedBox(height: 20),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,

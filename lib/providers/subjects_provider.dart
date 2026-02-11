@@ -8,7 +8,6 @@ class Notifier extends StateNotifier<List<Subject>> {
   }
 
   void removeSubject(int index) {
-    state[index].dispose();
     state = state.where((element) => state.indexOf(element) != index).toList();
   }
   int sumHours() {
@@ -18,7 +17,7 @@ class Notifier extends StateNotifier<List<Subject>> {
     }
     return sumHours;
   }
-  double calculateGpa() {
+  double get calculatedGpa {
     double sum = 0;
     for(int i = 0; i < state.length; i++) {
       sum += state[i].hours * state[i].markInNumbers;

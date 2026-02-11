@@ -16,12 +16,11 @@ class SubjectContainer extends StatefulWidget {
 }
 
 class _SubjectContainerState extends State<SubjectContainer> {
-
+  double _opacity = 1;
   @override
   Widget build(BuildContext context) {
     return Card(
-      key: ValueKey(widget.subject.id),
-      // color: const Color.fromARGB(241, 255, 255, 255),
+      elevation: 10,
       color: Theme.of(context).colorScheme.surfaceContainer,
       child: Padding(
         padding: const EdgeInsets.all(15),
@@ -47,23 +46,23 @@ class _SubjectContainerState extends State<SubjectContainer> {
             ),
             const SizedBox(height: 20),
             Row(
+              key: ValueKey(widget.subject.id),
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 DropdownMenu(
+                  initialSelection: widget.subject.mark,
+
                   width: 130,
                   menuHeight: 150,
                   dropdownMenuEntries: marks
                       .map((e) => DropdownMenuEntry(value: e, label: e))
                       .toList(),
-                  label: const Text('Mark'),
                   onSelected: (value) {
-                    setState(() {
-                      widget.subject.mark = value!;
-                    });
+                    widget.subject.mark = value!;
                   },
-                  controller: widget.subject.markController,
                 ),
                 DropdownMenu(
+                  initialSelection: widget.subject.hours,
                   width: 130,
                   menuHeight: 150,
                   dropdownMenuEntries: [1, 2, 3]
@@ -71,13 +70,9 @@ class _SubjectContainerState extends State<SubjectContainer> {
                         (e) => DropdownMenuEntry(value: e, label: e.toString()),
                       )
                       .toList(),
-                  label: const Text('Hours'),
-                  onSelected: (value)  {
-                      setState(() {
-                        widget.subject.hours = value!;
-                      });
+                  onSelected: (value) {
+                    widget.subject.hours = value!;
                   },
-                  controller: widget.subject.hoursController,
                 ),
               ],
             ),

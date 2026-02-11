@@ -1,5 +1,4 @@
 import 'package:uuid/uuid.dart';
-import 'package:flutter/material.dart';
 const List<String> marks = ['a', 'a-' ,'b+','b','b-','c+','c','c-','d+','d','d-','f'];
 const uuid = Uuid();
 class Subject {
@@ -7,12 +6,6 @@ class Subject {
   final String id;
   int hours;
   String mark;
-    final markController = TextEditingController();
-  final hoursController = TextEditingController();
-  void dispose() {
-    markController.dispose();
-    hoursController.dispose();
-  }
   double get markInNumbers {
     switch (mark) {
       case 'a':
