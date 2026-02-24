@@ -1,52 +1,36 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gpa_calculator/providers/subjects_provider.dart';
-import 'package:gpa_calculator/widgets/Acumaltive_info.dart';
-import 'package:gpa_calculator/widgets/results/statistics.dart';
-import 'package:gpa_calculator/widgets/subjects_list.dart';
+import 'package:gpa_calculator/screens/calculator_screen.dart';
 
-class MainScreen extends ConsumerStatefulWidget {
-  const MainScreen({super.key});
-
+class MainScreen extends StatefulWidget {
+  const MainScreen({
+    super.key,
+    required this.onChangeTheme,
+    required this.darkMode,
+  });
+  final void Function() onChangeTheme;
+  final bool darkMode;
   @override
-  ConsumerState<MainScreen> createState() => _MainScreenState();
+  State<MainScreen> createState() {
+    return _MainScreen();
+  }
 }
 
-class _MainScreenState extends ConsumerState<MainScreen> {
-  bool _showStatistics = false;
-  double _opacity = 0;
+class _MainScreen extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.primary,
       appBar: AppBar(
         title: const Text('GPA Calculator'),
-        actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.sunny))],
-        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+        actions: [
+          IconButton(
+            onPressed: widget.onChangeTheme,
+            icon: widget.darkMode
+                ? const Icon(Icons.nights_stay_rounded)
+                : const Icon(Icons.sunny),
+          ),
+        ],
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const AcumaltiveInfo(),
-            const SubjectsList(),
-            ElevatedButton.icon(
-              onPressed: () {
-                setState(() {
-                  _showStatistics = true;
-                  _opacity = 1;
-                });
-              },
-              label: const Text('Calculate'),
-              icon: const Icon(Icons.calculate),
-            ),
-            AnimatedOpacity(
-              opacity: _opacity,
-              duration: const Duration(seconds: 1),
-              child: _showStatistics ? Statistics() : null,
-            ),
-          ],
-        ),
-      ),
+      body: const CalculatorScreen(),
     );
   }
 }

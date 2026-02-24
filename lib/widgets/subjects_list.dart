@@ -4,22 +4,15 @@ import 'package:gpa_calculator/models/subject.dart';
 import 'package:gpa_calculator/providers/subjects_provider.dart';
 import 'package:gpa_calculator/widgets/subject_container.dart';
 
-class SubjectsList extends ConsumerStatefulWidget {
+class SubjectsList extends ConsumerWidget {
   const SubjectsList({super.key});
   @override
-  ConsumerState<SubjectsList> createState() {
-    return _SubjectsList();
-  }
-}
-
-class _SubjectsList extends ConsumerState<SubjectsList> {
-  @override
-  Widget build(BuildContext context) {
-    List<Subject> subjects = ref.read(subjectsProvider);
+  Widget build(BuildContext context, WidgetRef ref) {
+    List<Subject> subjects = ref.watch(subjectsProvider);
     return Container(
-      margin: const EdgeInsets.only(right: 15, top: 15, left: 15, bottom: 30),
+      margin: const EdgeInsets.only(right: 15, top: 15, left: 15, bottom: 10),
       decoration: const BoxDecoration(
-        color: Color.fromARGB(84, 255, 255, 255),
+        color: Color.fromARGB(51, 123, 123, 123),
         borderRadius: BorderRadius.all(Radius.circular(10)),
       ),
       child: SingleChildScrollView(
@@ -27,22 +20,13 @@ class _SubjectsList extends ConsumerState<SubjectsList> {
           children: [
             for (int i = 0; i < subjects.length; i++)
               TweenAnimationBuilder(
-                tween: Tween<double>(begin: 0, end: 15),
-                duration: const Duration(microseconds: 1000),
+                tween: Tween<double>(begin: 0, end: 20),
+                duration: const Duration(milliseconds: 900),
+                curve: Curves.easeOutQuint,
                 builder: (context, value, child) {
                   return Padding(
                     padding: EdgeInsets.only(top: value, right: 15, left: 15),
-                    child: SubjectContainer(
-                      subject: subjects[i],
-                      index: i,
-                      onRemove: (index) {
-                        setState(() {
-                          ref
-                              .read(subjectsProvider.notifier)
-                              .removeSubject(index);
-                        });
-                      },
-                    ),
+                    child: SubjectContainer(index: i),
                   );
                 },
               ),
@@ -50,9 +34,7 @@ class _SubjectsList extends ConsumerState<SubjectsList> {
               width: double.infinity,
               child: TextButton.icon(
                 onPressed: () {
-                  setState(() {
-                    ref.read(subjectsProvider.notifier).addSubject(Subject());
-                  });
+                  ref.read(subjectsProvider.notifier).addSubject(Subject());
                 },
                 icon: const Icon(Icons.add),
                 label: Text('Add Subject ${subjects.length + 1}'),
